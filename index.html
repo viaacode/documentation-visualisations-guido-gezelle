@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guido Gezelle op Wikidata: netwerken in kaart</title>
+    <style>
+        /* Meemoo-geïnspireerde stijl: Strak, hoog contrast en minimalistisch */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Hero Sectie */
+        header {
+            max-width: 1000px;
+            margin: 60px auto 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-content {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .header-image {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .header-image img {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            background-color: #f0f0f0;
+        }
+
+        h1 { 
+            font-size: 3rem; 
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        .intro-text { 
+            font-size: 1.15rem; 
+            color: #1a1a1a; 
+            margin-bottom: 30px;
+            border-left: 5px solid #AADDDD;
+            padding-left: 20px;
+        }
+        
+        /* Knoppen Header */
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Alle knoppen nu uniform zwart */
+        .btn-black {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+            display: inline-block;
+            border: 2px solid #000000;
+            text-transform: uppercase;
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .btn-black:hover { 
+            background-color: #AADDDD; 
+            color: #000000;
+            border-color: #AADDDD;
+        }
+
+        /* Tussentitel Stijl */
+        .section-header {
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1.5px;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        /* Grid en Kaarten */
+        .main-content {
+            background-color: #fafafa;
+            padding: 80px 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 40px;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover { 
+            border-color: #AADDDD;
+            transform: translateY(-5px);
+        }
+
+        .card h3 { 
+            margin: 0 0 20px 0; 
+            font-size: 1.4rem; 
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .viz-link {
+            background-color: #AADDDD;
+            color: #000000;
+            text-align: center;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+            transition: background 0.2s;
+            border: 2px solid #AADDDD;
+        }
+
+        .viz-link:hover { 
+            background-color: #000000; 
+            color: #ffffff;
+            border-color: #000000;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            color: #444;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .sub-manual {
+            font-size: 0.85rem;
+            color: #000000;
+            text-decoration: none;
+            border-bottom: 3px solid #AADDDD;
+            padding-bottom: 5px;
+            align-self: flex-start;
+            font-weight: 800;
+        }
+
+        .meta-info {
+            font-size: 0.7rem;
+            color: #bbb;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            text-transform: uppercase;
+        }
+
+        /* Meemoo Kennisbank Sectie */
+        .knowledge-base {
+            max-width: 1200px;
+            margin: 60px auto 0 auto;
+            padding: 60px 40px;
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .knowledge-base h3 {
+            text-transform: uppercase;
+            font-weight: 900;
+            font-size: 2rem;
+            margin-top: 0;
+            letter-spacing: -1px;
+        }
+
+        .knowledge-base p {
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .btn-kennisbank {
+            background-color: #AADDDD;
+            color: #000000;
+            padding: 20px 45px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-kennisbank:hover {
+            background-color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 40px 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .meemoo-logo {
+            max-width: 180px;
+            height: auto;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            header { text-align: center; flex-direction: column-reverse; }
+            .intro-text { border-left: none; border-top: 5px solid #AADDDD; padding: 20px 0 0 0; }
+            .cta-buttons { justify-content: center; }
+            .section-header h2 { font-size: 1.8rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Guido Gezelle op Wikidata: netwerken in kaart</h1>
+            <div class="intro-text">
+                <p>
+        De digitale ontsluiting van de briefwisseling van Guido Gezelle kent een rijke geschiedenis. Voortbouwend op het project 'Vrouwen van papier' transformeert <em>Netwerken in Kaart</em> abstracte data van Wikidata naar <strong>vijf interactieve netwerkvisualisaties</strong> die de sociale, institutionele en geografische leefwereld van de dichter tonen.
+    </p>
+    <p>
+        Het project maakt complexe historische relaties direct begrijpelijk voor een breed publiek. Door gebruik te maken van open-source tools en gedetailleerde handleidingen, biedt het bovendien een <strong>herbruikbare blauwdruk</strong> voor de erfgoedsector om digitale collecties op een vernieuwende manier te activeren.
+    </p>
+            </div>
+            <div class="cta-buttons">
+                <a href="https://github.com/viaacode/documentation-visualisations-guido-gezelle" class="btn-black" target="_blank">
+                    Project Documentatie
+                </a>
+                <a href="Presentatie/Presentatie_gezelle.pdf" class="btn-black" target="_blank">
+                    Bekijk Presentatie
+                </a>
+                <a href="https://github.com/viaacode/documentation-visualisations-guido-gezelle/blob/main/AlgemeneHandleiding/AlgemeneHandleidingVisualisatiesGuidoGezelle.ipynb" class="btn-black" target="_blank">
+                    Algemene Handleiding
+                </a>
+            </div>
+        </div>
+        <div class="header-image">
+            <img src="gezelle.jpg" alt="Portret Guido Gezelle">
+        </div>
+    </header>
+
+    <section class="main-content">
+        <div class="section-header">
+            <h2>Ontdek de interactieve visualisaties</h2>
+        </div>
+
+        <div class="container">
+            <div class="card">
+                <h3>V1: Persoonlijk Netwerk</h3>
+                <a href="https://viaacode.github.io/documentation-visualisations-guido-gezelle/InteractieveVisualisaties/Visualisatie1" class="viz-link" target="_blank">OPEN VISUALISATIE 1</a>
+                <p class="description">Een 'Who's Who' van Gezelle. Brengt directe connecties zoals familie en correspondenten in kaart en koppelt ze aan hun biografische data op Wikidata.</p>
+                <a href="https://github.com/viaacode/documentation-visualisations-guido-gezelle/tree/main/DataVisualisaties/V1" class="sub-manual">DOCS: HANDLEIDING V1</a>
+                <div class="meta-info"><span>WIKIDATA</span><span>UPDATE 2026</span></div>
+            </div>
+
+            <div class="card">
+                <h3>V2: De Binnenkring</h3>
+                <a href="https://viaacode.github.io/documentation-visualisations-guido-gezelle/InteractieveVisualisaties/Visualisatie2" class="viz-link" target="_blank">OPEN VISUALISATIE 2</a>
+                <p class="description">Analyseert de relaties tussen de correspondenten onderling. Onthult clusters van intellectuelen en priesters die samen een gemeenschap vormden.</p>
+                <a href="https://github.com/viaacode/documentation-visualisations-guido-gezelle/tree/main/DataVisualisaties/V2" class="sub-manual">DOCS: HANDLEIDING V2</a>
+                <div class="meta-info"><span>ANALYSIS</span><span>UPDATE 2026</span></div>
+            </div>
+
+            <div class="card">
+                <h3>V3A: Institutionele Hubs</h3>
+                <a href="https://viaacode.github.io/documentation-visualisations-guido-gezelle/InteractieveVisualisaties/Visualisatie3A" class="viz-link" target="_blank">OPEN VISUALISATIE 3A</a>
+                <p class="description">Verbindt personen aan organisaties. Maakt zichtbaar hoe instituten zoals het Klein Seminarie fungeerden als de 'sociale lijm' van het netwerk.</p>
+                <a href="https://github.com/viaacode/documentation-visualisations-guido-gezelle/tree/main/DataVisualisaties/V3" class="sub-manual">DOCS: HANDLEIDING V3A</a>
+                <div class="meta-info"><span>HUBS</span><span>UPDATE 2026</span></div>
+            </div>
+
+            <div class="card">
+                <h3>V3B: Sociale Cohesie</h3>
+                <a href="https://viaacode.github.io/documentation-visualisations-guido-gezelle/InteractieveVisualisaties/Visualisatie3B" class="viz-link" target="_blank">OPEN VISUALISATIE 3B</a>
+                <p class="description">Projectie van gedeelde lidmaatschappen naar sociale verbindingen. Maakt informele gemeenschappen en subgroepen zichtbaar.</p>
+                <a href="https://github.com/viaacode/documentation-visualisations-guido-gezelle/tree/main/DataVisualisaties/V3" class="sub-manual">DOCS: HANDLEIDING V3B</a>
+                <div class="meta-info"><span>MULTIMODE</span><span>UPDATE 2026</span></div>
+            </div>
+
+            <div class="card">
+                <h3>V4: Mentale Kaart</h3>
+                <a href="https://viaacode.github.io/documentation-visualisations-guido-gezelle/InteractieveVisualisaties/Visualisatie4" class="viz-link" target="_blank">OPEN VISUALISATIE 4A</a>
+                <p class="description">Een abstracte topologie waarbij de afstand tussen plaatsen wordt bepaald door de intensiteit van de sociale interactie en beleving.</p>
+                <a href="https://github.com/viaacode/documentation-visualisations-guido-gezelle/tree/main/DataVisualisaties/V4" class="sub-manual">DOCS: HANDLEIDING V4</a>
+                <div class="meta-info"><span>MENTAL MAP</span><span>UPDATE 2026</span></div>
+            </div>
+
+            <div class="card">
+                <h3>V4B: Interactieve Cartografie</h3>
+                <a href="https://viaacode.github.io/documentation-visualisations-guido-gezelle/InteractieveVisualisaties/Visualisatie4B" class="viz-link" target="_blank">OPEN VISUALISATIE 4B</a>
+                <p class="description">Projecteert het netwerk op een werkelijke wereldkaart (Leaflet.js) en toont de internationale reikwijdte van de correspondentie.</p>
+                <a href="https://github.com/viaacode/documentation-visualisations-guido-gezelle/tree/main/DataVisualisaties/V4" class="sub-manual">DOCS: HANDLEIDING V4</a>
+                <div class="meta-info"><span>GEOSPATIAL</span><span>UPDATE 2026</span></div>
+            </div>
+
+            <div class="card">
+                <h3>V5: Dynamische Tijdlijn</h3>
+                <a href="https://viaacode.github.io/documentation-visualisations-guido-gezelle/InteractieveVisualisaties/Visualisatie5" class="viz-link" target="_blank">OPEN VISUALISATIE 5</a>
+                <p class="description">De vierde dimensie: tijd. Zie het netwerk organisch groeien en veranderen tijdens de verschillende levensfases van Guido Gezelle.</p>
+                <a href="https://github.com/viaacode/documentation-visualisations-guido-gezelle/tree/main/DataVisualisaties/V5" class="sub-manual">DOCS: HANDLEIDING V5</a>
+                <div class="meta-info"><span>TEMPORAL</span><span>UPDATE 2026</span></div>
+            </div>
+        </div>
+
+        <div class="knowledge-base">
+            <h3>Meer over dit project?</h3>
+            <p>Lees het volledige artikel op de Meemoo Kennisbank voor een diepgaande duik in de methodologie en de waarde van Linked Open Data voor erfgoedcollecties.</p>
+            <a href="https://kennisbank.meemoo.be/" class="btn-kennisbank" target="_blank">Lees artikel op Kennisbank</a>
+        </div>
+    </section>
+
+    <footer>
+        <a href="https://meemoo.be" target="_blank">
+            <img src="meemoo.png" alt="Logo meemoo" class="meemoo-logo">
+        </a>
+        <p>&copy; 2026 <strong>Jenske Verhamme</strong></p>
+        <p>Stageproject voor de opleiding <em>Postgraduaat Cultureel erfgoed: Digitale transformatie</em>.</p>
+    </footer>
+
+</body>
+</html>
